@@ -124,6 +124,16 @@
   }
 }
 
+/* Reveal wrappers render hidden on the server, so reduced-motion users must
+   never depend on a JS animation to bring them back. This also neutralises the
+   inline start state that hydration would otherwise leave in place. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @utility text-balance {
   text-wrap: balance;
 }

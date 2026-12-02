@@ -1,11 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 /**
- * Fades and lifts content into view once. Motion is skipped entirely when the
- * user prefers reduced motion, in which case children render as static markup.
+ * Fades and lifts content into view once. The hidden start state is always
+ * rendered by the same `motion.div` on the server and client so hydration
+ * cannot strand content at `opacity: 0`. Users who prefer reduced motion get
+ * the static content via the CSS override in `globals.css`.
  */
 export function Reveal({
   children,
@@ -16,14 +18,9 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
