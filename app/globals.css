@@ -5,53 +5,64 @@
 
 /*
   Design tokens.
-  Neutral canvas + a single restrained teal accent. Values are in OKLCH so the
+  A Christmas palette: snow and pine by day, evergreen night after dark, with
+  berry and candle-gold reserved for decoration. Values are in OKLCH so the
   light and dark ramps stay perceptually even instead of drifting in hue.
 */
 :root {
   color-scheme: light;
 
-  --canvas: oklch(0.994 0.002 96);
-  --surface: oklch(0.975 0.003 96);
-  --elevated: oklch(0.955 0.004 96);
+  --canvas: oklch(0.988 0.005 95);
+  --surface: oklch(0.969 0.008 130);
+  --elevated: oklch(0.947 0.012 135);
 
-  --ink: oklch(0.235 0.008 250);
-  --muted: oklch(0.505 0.01 250);
-  --faint: oklch(0.635 0.009 250);
+  --ink: oklch(0.245 0.02 155);
+  --muted: oklch(0.49 0.022 155);
+  --faint: oklch(0.625 0.02 150);
 
-  --line: oklch(0.9 0.004 250);
-  --line-strong: oklch(0.83 0.006 250);
+  --line: oklch(0.902 0.015 145);
+  --line-strong: oklch(0.82 0.028 150);
 
-  --accent: oklch(0.52 0.088 205);
-  --accent-strong: oklch(0.45 0.09 205);
-  --accent-soft: oklch(0.955 0.022 205);
-  --accent-contrast: oklch(0.995 0 0);
-  --ring: oklch(0.58 0.095 205);
+  --accent: oklch(0.47 0.095 155);
+  --accent-strong: oklch(0.4 0.095 155);
+  --accent-soft: oklch(0.95 0.032 150);
+  --accent-contrast: oklch(0.99 0.004 95);
+  --ring: oklch(0.53 0.1 155);
 
-  --shadow-color: 250 12% 20%;
+  --accent-alt: oklch(0.5 0.16 25);
+  --accent-alt-soft: oklch(0.95 0.03 25);
+  --gold: oklch(0.72 0.12 85);
+  --snow: oklch(0.58 0.025 150);
+
+  --shadow-color: 150 25% 15%;
 }
 
 .dark {
   color-scheme: dark;
 
-  --canvas: oklch(0.168 0.007 258);
-  --surface: oklch(0.198 0.008 258);
-  --elevated: oklch(0.238 0.009 258);
+  --canvas: oklch(0.155 0.018 165);
+  --surface: oklch(0.19 0.021 165);
+  --elevated: oklch(0.235 0.025 165);
 
-  --ink: oklch(0.945 0.004 250);
-  --muted: oklch(0.735 0.009 250);
-  --faint: oklch(0.605 0.01 250);
+  --ink: oklch(0.95 0.008 95);
+  --muted: oklch(0.755 0.014 130);
+  --faint: oklch(0.62 0.018 140);
 
-  --line: oklch(0.285 0.009 258);
-  --line-strong: oklch(0.375 0.011 258);
+  --line: oklch(0.3 0.024 165);
+  --line-strong: oklch(0.4 0.032 165);
 
-  --accent: oklch(0.775 0.1 197);
-  --accent-strong: oklch(0.835 0.1 197);
-  --accent-soft: oklch(0.3 0.045 205);
-  --accent-contrast: oklch(0.168 0.007 258);
-  --ring: oklch(0.72 0.1 197);
+  --accent: oklch(0.79 0.1 155);
+  --accent-strong: oklch(0.86 0.09 155);
+  --accent-soft: oklch(0.29 0.05 165);
+  --accent-contrast: oklch(0.155 0.018 165);
+  --ring: oklch(0.74 0.1 155);
 
-  --shadow-color: 258 40% 2%;
+  --accent-alt: oklch(0.74 0.14 25);
+  --accent-alt-soft: oklch(0.3 0.07 25);
+  --gold: oklch(0.82 0.12 85);
+  --snow: oklch(0.98 0.008 95);
+
+  --shadow-color: 165 45% 2%;
 }
 
 @theme inline {
@@ -70,6 +81,9 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-accent-alt: var(--accent-alt);
+  --color-accent-alt-soft: var(--accent-alt-soft);
+  --color-gold: var(--gold);
   --color-ring: var(--ring);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -136,4 +150,143 @@
 
 @utility text-balance {
   text-wrap: balance;
+}
+
+/*
+  Christmas atmosphere.
+  Everything below is decorative: the page is fully usable without it, and the
+  reduced-motion block switches all of it to a static scene.
+*/
+
+body {
+  background-image:
+    radial-gradient(
+      58rem 42rem at 6% -10%,
+      color-mix(in oklab, var(--accent) 11%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      46rem 36rem at 96% 2%,
+      color-mix(in oklab, var(--accent-alt) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      52rem 40rem at 50% 110%,
+      color-mix(in oklab, var(--gold) 8%, transparent),
+      transparent 72%
+    );
+  background-repeat: no-repeat;
+}
+
+h1,
+h2 {
+  text-shadow: 0 0 36px color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.christmas-dot {
+  filter: drop-shadow(
+    0 0 7px color-mix(in oklab, var(--gold) 75%, transparent)
+  );
+}
+
+.christmas-eyebrow {
+  text-shadow: 0 0 18px color-mix(in oklab, var(--gold) 32%, transparent);
+}
+
+.christmas-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--line-strong));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 14%, transparent),
+    0 22px 60px -30px color-mix(in oklab, var(--gold) 55%, transparent);
+}
+
+.christmas-vignette {
+  background: radial-gradient(
+    125% 95% at 50% 0%,
+    transparent 55%,
+    color-mix(in oklab, var(--ink) 6%, transparent) 100%
+  );
+}
+
+.dark .christmas-vignette {
+  background: radial-gradient(
+    125% 95% at 50% 0%,
+    transparent 45%,
+    oklch(0.08 0.02 165 / 0.45) 100%
+  );
+}
+
+.christmas-snow-layer {
+  position: absolute;
+  inset: -200% 0 0;
+  background-repeat: repeat;
+  animation: christmas-snow-fall var(--snow-speed, 20s) linear infinite;
+  will-change: transform;
+}
+
+.christmas-snow-near {
+  --snow-speed: 16s;
+  --snow-tile: 180px;
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--snow) 75%, transparent) 1.8px,
+      transparent 1.9px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--snow) 45%, transparent) 1.1px,
+      transparent 1.2px
+    );
+  background-position: 0 0, 90px 40px;
+  background-size: 180px 180px;
+}
+
+.christmas-snow-far {
+  --snow-speed: 28s;
+  --snow-tile: 260px;
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--snow) 55%, transparent) 1.2px,
+      transparent 1.3px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--snow) 32%, transparent) 0.9px,
+      transparent 1px
+    );
+  background-position: 30px 70px, 140px 10px;
+  background-size: 260px 260px;
+}
+
+.christmas-bauble {
+  transform-origin: 50% 0;
+  animation: christmas-bauble-sway 7s ease-in-out infinite;
+}
+
+@keyframes christmas-snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--snow-tile, 180px), 0);
+  }
+}
+
+@keyframes christmas-bauble-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-layer,
+  .christmas-bauble {
+    animation: none;
+  }
 }

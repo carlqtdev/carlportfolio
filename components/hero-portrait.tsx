@@ -65,7 +65,7 @@ export function HeroPortrait({
         whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
         transition={{ type: "spring", stiffness: 180, damping: 20 }}
-        className="relative aspect-square w-full overflow-hidden rounded-full border border-line bg-elevated transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-[0_24px_60px_-30px_var(--accent)] lg:aspect-auto lg:h-full lg:rounded-[1.75rem]"
+        className="relative aspect-square w-full overflow-hidden rounded-full border border-line bg-elevated transition-[border-color,box-shadow] duration-300 hover:border-gold/50 hover:shadow-[0_24px_60px_-30px_var(--gold)] lg:aspect-auto lg:h-full lg:rounded-[1.75rem]"
       >
         <Image
           src={src}

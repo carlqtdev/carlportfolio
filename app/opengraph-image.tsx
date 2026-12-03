@@ -21,9 +21,9 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0f1115",
+          backgroundColor: "#0c1712",
           padding: "72px 80px",
-          color: "#f4f6f8",
+          color: "#f2f7f3",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
               width: 12,
               height: 12,
               borderRadius: 9999,
-              backgroundColor: "#5eead4",
+              backgroundColor: "#f2c14e",
             }}
           />
           <div
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
               fontSize: 26,
               letterSpacing: 2,
               textTransform: "uppercase",
-              color: "#8b95a5",
+              color: "#8fa89a",
             }}
           >
             {profile.role}
@@ -58,7 +58,7 @@ export default function OpengraphImage() {
               display: "flex",
               fontSize: 30,
               lineHeight: 1.4,
-              color: "#a9b3c1",
+              color: "#b9cbbf",
               maxWidth: 900,
             }}
           >
@@ -71,10 +71,10 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #262c36",
+            borderTop: "1px solid #24352c",
             paddingTop: 28,
             fontSize: 24,
-            color: "#7c8798",
+            color: "#7f9488",
           }}
         >
           <div style={{ display: "flex" }}>{profile.location}</div>

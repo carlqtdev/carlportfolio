@@ -63,6 +63,15 @@ export function DownloadIcon(props: IconProps) {
   );
 }
 
+/** Fir-tree mark used in the hero badge. */
+export function TreeIcon(props: IconProps) {
+  return (
+    <Filled {...props}>
+      <path d="M12 2 5 11h3L3 18h7v4h4v-4h7l-5-7h3L12 2Z" />
+    </Filled>
+  );
+}
+
 export function ExternalLinkIcon(props: IconProps) {
   return (
     <Outline {...props}>
